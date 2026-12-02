@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf8f5">
+<title>Umka AI Beauty — салон красоты</title>
+<style>
+:root{--ink:#24232b;--muted:#777481;--cream:#fbf8f5;--rose:#c77d88;--rose2:#f3e2e3;--line:#eee7e4;--green:#667b68}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px max(22px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.brand{font-weight:800;font-size:21px}.brand span{color:var(--rose)}nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-weight:600}
+main{max-width:1080px;margin:auto;padding:0 22px}
+.hero{padding:78px 0 65px;max-width:760px}.eyebrow{color:var(--rose);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+h1{font:clamp(48px,8vw,82px)/.98 Georgia,serif;letter-spacing:-.04em;margin:20px 0 25px}
+.lead{font-size:clamp(18px,2.5vw,23px);color:var(--muted);max-width:680px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{border:0;border-radius:999px;padding:15px 25px;background:var(--rose);color:#fff;font-weight:750;font-size:16px;text-decoration:none;cursor:pointer;display:inline-block}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+section{padding:44px 0}.section-title{font:42px/1.1 Georgia,serif;margin:8px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.emoji{font-size:30px}.card h3{margin:12px 0 7px;font-size:20px}.muted{color:var(--muted)}.price{font-weight:800;margin-top:15px}
+.booking{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+label{display:block;font-weight:650;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #ddd5d2;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.chat{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.chat-head{padding:18px 20px;background:var(--rose2);font-weight:800}
+.chat-log{height:290px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;background:#f5f1ef;align-self:flex-start}
+.msg.me{background:var(--rose2);align-self:flex-end}
+.chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-compose input{min-width:0}.chat-compose button{border-radius:12px;border:0;background:var(--rose);color:#fff;padding:0 17px;font-weight:800}
+footer{margin-top:50px;padding:30px 22px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:720px){nav{display:none}.cards{grid-template-columns:1fr}.booking{grid-template-columns:1fr}.hero{padding-top:55px}.section-title{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🐻 Umka <span>AI Beauty</span></div><nav><a href="#services">Услуги</a><a href="#booking">Запись</a><a href="#assistant">AI-помощник</a></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Красота начинается с заботы</div>
+<h1>Ваш салон.<br>Всегда на связи.</h1>
+<p class="lead">Познакомьтесь с услугами салона, задайте вопрос помощнику Umka AI и оставьте заявку на удобное время.</p>
+<div class="actions"><a class="btn" href="#booking">Записаться</a><a class="btn secondary" href="#services">Посмотреть услуги</a></div>
+</section>
+<section id="services">
+<div class="eyebrow">Забота о себе</div><h2 class="section-title">Популярные услуги</h2>
+<div class="cards">
+<article class="card"><div class="emoji">✂️</div><h3>Стрижка и укладка</h3><div class="muted">Подбор образа и бережный уход за волосами.</div><div class="price">от 2 000 ₽</div></article>
+<article class="card"><div class="emoji">💅</div><h3>Маникюр</h3><div class="muted">Аккуратный маникюр и покрытие на выбор.</div><div class="price">от 1 800 ₽</div></article>
+<article class="card"><div class="emoji">✨</div><h3>Уход за лицом</h3><div class="muted">Косметические процедуры по предварительной консультации.</div><div class="price">от 3 000 ₽</div></article>
+</div><p class="note">Демонстрационный прайс: цены условные и требуют замены на реальные.</p>
+</section>
+<section id="booking">
+<div class="eyebrow">Онлайн-заявка</div><h2 class="section-title">Подберём удобное время</h2>
+<div class="booking">
+<form id="bookingForm">
+<label for="service">Выберите услугу</label><select id="service"><option>Стрижка и укладка</option><option>Маникюр</option><option>Уход за лицом</option></select>
+<label for="client">Ваше имя</label><input id="client" placeholder="Как к вам обращаться" required>
+<label for="phone">Телефон для связи</label><input id="phone" type="tel" placeholder="+7 ..." required>
+<label for="when">Пожелание по дате и времени</label><input id="when" placeholder="Например, завтра после 15:00">
+<button class="btn" style="margin-top:18px;width:100%" type="submit">Оставить заявку</button>
+<p class="note">Демо-версия: форма показывает пример подтверждения, но не отправляет и не сохраняет данные.</p>
+</form>
+<div class="chat" id="assistant">
+<div class="chat-head">🐻 Umka AI — помощник салона</div>
+<div class="chat-log" id="chatLog"><div class="msg">Здравствуйте! Я помощник Umka AI. Могу рассказать об услугах и помочь выбрать, с чего начать.</div></div>
+<div class="chat-compose"><input id="chatInput" placeholder="Напишите ваш вопрос..." aria-label="Ваш вопрос"><button id="sendBtn" type="button">Отправить</button></div>
+</div>
+</div>
+</section>
+</main>
+<footer>Umka AI Beauty · Демонстрационный проект</footer>
+<script>
+const log=document.getElementById('chatLog'), input=document.getElementById('chatInput');
+const sendBtn=document.getElementById('sendBtn');
+const history=[];
+function add(text,who){const d=document.createElement('div');d.className='msg'+(who==='me'?' me':'');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
+async function send(){
+ const q=input.value.trim(); if(!q||sendBtn.disabled)return;
+ add(q,'me');input.value='';sendBtn.disabled=true;sendBtn.textContent='Думаю…';
+ history.push({role:'user',content:q});
+ try{
+  const res=await fetch('/.netlify/functions/beauty-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-10)})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error||'Не удалось получить ответ.');
+  const answer=String(data.reply||'').trim();if(!answer)throw new Error('Пустой ответ ИИ.');
+  history.push({role:'assistant',content:answer});add(answer);
+ }catch(err){history.pop();add('Извините, сейчас не удалось связаться с помощником. '+err.message);}
+ finally{sendBtn.disabled=false;sendBtn.textContent='Отправить';input.focus();}
+}
+document.getElementById('sendBtn').addEventListener('click',send);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();alert('Спасибо! Это демонстрация: заявка пока не отправлена и не сохранена. Для реальной записи нужно подключить обработчик формы.');});
+</script>
+</body></html>
