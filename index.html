@@ -26,6 +26,7 @@ form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24p
 label{display:block;font-weight:650;margin:13px 0 6px}
 input,select,textarea{width:100%;padding:13px 14px;border:1px solid #ddd5d2;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
 .note{font-size:13px;color:var(--muted);margin-top:12px}
+.booking-status{padding:13px 15px;border-radius:12px;background:var(--rose2);color:var(--ink);margin:0 0 16px;font-weight:650}
 .chat{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .chat-head{padding:18px 20px;background:var(--rose2);font-weight:800}
 .chat-log{height:290px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
@@ -57,13 +58,16 @@ footer{margin-top:50px;padding:30px 22px;text-align:center;color:var(--muted);bo
 <section id="booking">
 <div class="eyebrow">Онлайн-заявка</div><h2 class="section-title">Подберём удобное время</h2>
 <div class="booking">
-<form id="bookingForm">
-<label for="service">Выберите услугу</label><select id="service"><option>Стрижка и укладка</option><option>Маникюр</option><option>Уход за лицом</option></select>
-<label for="client">Ваше имя</label><input id="client" placeholder="Как к вам обращаться" required>
-<label for="phone">Телефон для связи</label><input id="phone" type="tel" placeholder="+7 ..." required>
-<label for="when">Пожелание по дате и времени</label><input id="when" placeholder="Например, завтра после 15:00">
+<form id="bookingForm" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?booking=success">
+<input type="hidden" name="form-name" value="booking">
+<p hidden><label>Не заполняйте это поле: <input name="bot-field"></label></p>
+<p id="bookingStatus" class="booking-status" role="status" aria-live="polite" hidden></p>
+<label for="service">Выберите услугу</label><select id="service" name="service" required><option value="Стрижка и укладка">Стрижка и укладка</option><option value="Маникюр">Маникюр</option><option value="Уход за лицом">Уход за лицом</option></select>
+<label for="client">Ваше имя</label><input id="client" name="client" placeholder="Как к вам обращаться" autocomplete="name" required>
+<label for="phone">Телефон для связи</label><input id="phone" name="phone" type="tel" placeholder="+7 ..." autocomplete="tel" required>
+<label for="when">Пожелание по дате и времени</label><input id="when" name="preferred-time" placeholder="Например, завтра после 15:00">
 <button class="btn" style="margin-top:18px;width:100%" type="submit">Оставить заявку</button>
-<p class="note">Демо-версия: форма показывает пример подтверждения, но не отправляет и не сохраняет данные.</p>
+<p class="note">После отправки заявка поступит в Netlify Forms. Салон свяжется с вами для подтверждения записи.</p>
 </form>
 <div class="chat" id="assistant">
 <div class="chat-head">🐻 Umka AI — помощник салона</div>
@@ -75,6 +79,11 @@ footer{margin-top:50px;padding:30px 22px;text-align:center;color:var(--muted);bo
 </main>
 <footer>Umka AI Beauty · Демонстрационный проект</footer>
 <script>
+const bookingStatus=document.getElementById('bookingStatus');
+if(new URLSearchParams(window.location.search).get('booking')==='success'){
+ bookingStatus.textContent='Спасибо! Ваша заявка отправлена. Салон свяжется с вами для подтверждения записи.';
+ bookingStatus.hidden=false;
+}
 const log=document.getElementById('chatLog'), input=document.getElementById('chatInput');
 const sendBtn=document.getElementById('sendBtn');
 const history=[];
@@ -94,6 +103,6 @@ async function send(){
 }
 document.getElementById('sendBtn').addEventListener('click',send);
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();alert('Спасибо! Это демонстрация: заявка пока не отправлена и не сохранена. Для реальной записи нужно подключить обработчик формы.');});
+// Не перехватываем отправку формы: браузер отправляет POST в Netlify Forms.
 </script>
 </body></html>
