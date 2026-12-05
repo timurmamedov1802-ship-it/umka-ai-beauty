@@ -2,107 +2,155 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fbf8f5">
-<title>Umka AI Beauty — салон красоты</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umka AI Beauty — демо</title>
 <style>
 :root{--ink:#24232b;--muted:#777481;--cream:#fbf8f5;--rose:#c77d88;--rose2:#f3e2e3;--line:#eee7e4;--green:#667b68}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{padding:20px max(22px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
-.brand{font-weight:800;font-size:21px}.brand span{color:var(--rose)}nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-weight:600}
-main{max-width:1080px;margin:auto;padding:0 22px}
-.hero{padding:78px 0 65px;max-width:760px}.eyebrow{color:var(--rose);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
-h1{font:clamp(48px,8vw,82px)/.98 Georgia,serif;letter-spacing:-.04em;margin:20px 0 25px}
-.lead{font-size:clamp(18px,2.5vw,23px);color:var(--muted);max-width:680px}
-.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn{border:0;border-radius:999px;padding:15px 25px;background:var(--rose);color:#fff;font-weight:750;font-size:16px;text-decoration:none;cursor:pointer;display:inline-block}
-.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
-section{padding:44px 0}.section-title{font:42px/1.1 Georgia,serif;margin:8px 0 24px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
-.emoji{font-size:30px}.card h3{margin:12px 0 7px;font-size:20px}.muted{color:var(--muted)}.price{font-weight:800;margin-top:15px}
-.booking{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
-label{display:block;font-weight:650;margin:13px 0 6px}
-input,select,textarea{width:100%;padding:13px 14px;border:1px solid #ddd5d2;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
-.note{font-size:13px;color:var(--muted);margin-top:12px}
-.booking-status{padding:13px 15px;border-radius:12px;background:var(--rose2);color:var(--ink);margin:0 0 16px;font-weight:650}
-.chat{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.chat-head{padding:18px 20px;background:var(--rose2);font-weight:800}
-.chat-log{height:290px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:11px 14px;border-radius:16px;background:#f5f1ef;align-self:flex-start}
-.msg.me{background:var(--rose2);align-self:flex-end}
-.chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.chat-compose input{min-width:0}.chat-compose button{border-radius:12px;border:0;background:var(--rose);color:#fff;padding:0 17px;font-weight:800}
-footer{margin-top:50px;padding:30px 22px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
-@media(max-width:720px){nav{display:none}.cards{grid-template-columns:1fr}.booking{grid-template-columns:1fr}.hero{padding-top:55px}.section-title{font-size:36px}}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px max(22px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}
+.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--rose)}nav{display:flex;gap:24px;font-size:14px;color:var(--muted)}a{color:inherit;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:46px 22px 70px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.eyebrow{color:var(--rose);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(38px,6vw,64px);line-height:1.04;margin:14px 0 18px}
+.lead{color:var(--muted);max-width:470px;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:999px;padding:14px 22px;font-weight:700;cursor:pointer}.primary{background:var(--rose);color:#fff}.secondary{background:#fff;border:1px solid var(--line)}
+.visual{min-height:350px;border-radius:28px;background:linear-gradient(145deg,#ead3d0,#f8eeea 55%,#d8c4bb);display:flex;align-items:end;justify-content:center;overflow:hidden;position:relative}
+.visual:before{content:"";position:absolute;width:245px;height:245px;border-radius:50%;background:#fff8;top:34px;right:30px}
+.visual .bottle{position:relative;margin:0 9px 38px;width:90px;height:190px;border-radius:22px 22px 14px 14px;background:linear-gradient(90deg,#b8797b,#f3d9d4,#b8797b);box-shadow:0 20px 35px #73534a33}
+.visual .bottle:nth-child(2){height:230px;width:110px;background:linear-gradient(90deg,#c9b6a7,#fff0df,#b79a89)}
+.visual .bottle:before{content:"";position:absolute;top:-22px;left:28px;width:34px;height:25px;background:#b18b7f;border-radius:6px 6px 0 0}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:58px 0 20px}.section-title h2{font:500 32px Georgia,serif;margin:0}.section-title p{color:var(--muted);margin:0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}.card .symbol{font-size:26px}.card h3{margin:12px 0 5px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.price{margin-top:18px;font-weight:800;color:var(--green)}
+.booking{margin-top:55px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:25px}.booking h2{font:500 30px Georgia,serif;margin:0 0 8px}.booking p{color:var(--muted);margin:0}.form{display:grid;gap:10px}.form input,.form select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit}.note{font-size:12px;color:var(--muted);margin-top:8px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:720px){nav{display:none}.hero{grid-template-columns:1fr}.visual{min-height:260px}.cards{grid-template-columns:1fr}.booking{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:6px}}
+.chat-launch{position:fixed;right:18px;bottom:18px;z-index:20;border:0;border-radius:999px;background:#bd7581;color:white;padding:15px 20px;font-weight:750;box-shadow:0 8px 28px #55333a33;cursor:pointer}
+.chat-panel{position:fixed;right:18px;bottom:82px;z-index:21;width:min(355px,calc(100vw - 36px));height:440px;max-height:70vh;background:#fff;border:1px solid #eadfe0;border-radius:22px;box-shadow:0 16px 50px #34242a30;display:none;overflow:hidden;flex-direction:column}
+.chat-panel.open{display:flex}.chat-head{background:#bd7581;color:white;padding:15px 17px;display:flex;justify-content:space-between;align-items:center}.chat-head small{display:block;opacity:.85}.chat-close{border:0;background:transparent;color:white;font-size:24px;cursor:pointer}
+.chat-messages{padding:15px;flex:1;overflow:auto;background:#fcf9f8;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 13px;border-radius:15px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:#f0e5e5;align-self:flex-start}.user{background:#dce8dd;align-self:flex-end}.quick{display:flex;gap:7px;flex-wrap:wrap}.quick button{border:1px solid #e6d6d8;background:white;border-radius:16px;padding:7px 10px;font-size:12px;cursor:pointer}
+.chat-compose{display:flex;gap:7px;padding:11px;border-top:1px solid #eee7e4}.chat-compose input{min-width:0;flex:1;border:1px solid #e8dfe0;border-radius:18px;padding:10px 12px;font:inherit}.chat-compose button{border:0;border-radius:18px;padding:0 15px;background:#bd7581;color:#fff;font-weight:700}.chat-compose button:disabled{opacity:.55;cursor:not-allowed}
+.chat-disclaimer{font-size:10px;color:#817b80;padding:0 14px 9px;background:#fff}
 </style>
 </head>
 <body>
-<header><div class="brand">🐻 Umka <span>AI Beauty</span></div><nav><a href="#services">Услуги</a><a href="#booking">Запись</a><a href="#assistant">AI-помощник</a></nav></header>
+<header><div class="brand">🐻 Umka <span>AI Beauty</span></div><nav><a href="#services">Услуги</a><a href="#booking">Запись</a><a href="#about">О проекте</a></nav></header>
 <main>
-<section class="hero">
-<div class="eyebrow">Красота начинается с заботы</div>
-<h1>Ваш салон.<br>Всегда на связи.</h1>
-<p class="lead">Познакомьтесь с услугами салона, задайте вопрос помощнику Umka AI и оставьте заявку на удобное время.</p>
-<div class="actions"><a class="btn" href="#booking">Записаться</a><a class="btn secondary" href="#services">Посмотреть услуги</a></div>
+<section class="hero" id="about">
+<div><div class="eyebrow">Красота начинается с заботы</div><h1>Ваш салон.<br>Всегда на связи.</h1><p class="lead">Демонстрационная страница салона красоты с AI-помощником: знакомство с услугами и удобная заявка на запись в любое время.</p><div class="actions"><a class="btn primary" href="#booking">Записаться</a><a class="btn secondary" href="#services">Посмотреть услуги</a></div></div>
+<div class="visual" aria-label="Абстрактная композиция косметических флаконов"><div class="bottle"></div><div class="bottle"></div><div class="bottle"></div></div>
 </section>
-<section id="services">
-<div class="eyebrow">Забота о себе</div><h2 class="section-title">Популярные услуги</h2>
+<section id="services"><div class="section-title"><h2>Популярные услуги</h2><p>Демо-прайс — цены условные</p></div>
 <div class="cards">
-<article class="card"><div class="emoji">✂️</div><h3>Стрижка и укладка</h3><div class="muted">Подбор образа и бережный уход за волосами.</div><div class="price">от 2 000 ₽</div></article>
-<article class="card"><div class="emoji">💅</div><h3>Маникюр</h3><div class="muted">Аккуратный маникюр и покрытие на выбор.</div><div class="price">от 1 800 ₽</div></article>
-<article class="card"><div class="emoji">✨</div><h3>Уход за лицом</h3><div class="muted">Косметические процедуры по предварительной консультации.</div><div class="price">от 3 000 ₽</div></article>
-</div><p class="note">Демонстрационный прайс: цены условные и требуют замены на реальные.</p>
+<article class="card"><div class="symbol">✂️</div><h3>Стрижка и укладка</h3><p>Подбор образа и бережный уход за волосами.</p><div class="price">от 2 000 ₽</div></article>
+<article class="card"><div class="symbol">💅</div><h3>Маникюр</h3><p>Аккуратный маникюр и покрытие на выбор.</p><div class="price">от 1 800 ₽</div></article>
+<article class="card"><div class="symbol">✨</div><h3>Уход за лицом</h3><p>Косметические процедуры по предварительной консультации.</p><div class="price">от 3 000 ₽</div></article>
+</div></section>
+<section class="booking" id="booking"><div><div class="eyebrow">Онлайн-заявка</div><h2>Подберём удобное время</h2><p>Оставьте контакты и желаемую услугу. В этой демонстрации заявка не отправляется в салон — это макет будущего процесса.</p></div>
+<form class="form" onsubmit="event.preventDefault();alert('Это демонстрационный макет. Подключение реальной отправки заявок будет следующим этапом.');">
+<input required placeholder="Ваше имя"><input required type="tel" placeholder="Телефон"><select required><option value="">Выберите услугу</option><option>Стрижка и укладка</option><option>Маникюр</option><option>Уход за лицом</option></select><button class="btn primary" type="submit">Оставить заявку</button><div class="note">Демо-версия: данные никуда не отправляются и не сохраняются.</div>
+</form></section>
+</main><footer>Umka AI Beauty · Демонстрационный проект</footer>
+
+<button class="chat-launch" id="chatLaunch" type="button">🐻 Спросить Umka AI</button>
+<section class="chat-panel" id="chatPanel" aria-label="Чат Umka AI">
+ <div class="chat-head"><div><strong>🐻 Umka AI Beauty</strong><small>AI-консультант салона</small></div><button class="chat-close" id="chatClose" type="button" aria-label="Закрыть">×</button></div>
+ <div class="chat-messages" id="chatMessages"><div class="bubble bot">Здравствуйте! Я Umka AI. Помогу узнать об услугах и подготовить заявку на запись. Что вас интересует?</div><div class="quick"><button type="button" data-msg="Какие есть услуги?">Услуги</button><button type="button" data-msg="Сколько стоит маникюр?">Цены</button><button type="button" data-msg="Хочу записаться">Запись</button></div></div>
+ <form class="chat-compose" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="2000" placeholder="Напишите сообщение…" aria-label="Сообщение" required><button id="chatSend" type="submit">Отправить</button></form>
+ <div class="chat-disclaimer">AI-помощник подключается через защищённую функцию Netlify. Цены условные; заявка на запись пока демонстрационная.</div>
 </section>
-<section id="booking">
-<div class="eyebrow">Онлайн-заявка</div><h2 class="section-title">Подберём удобное время</h2>
-<div class="booking">
-<form id="bookingForm" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?booking=success">
-<input type="hidden" name="form-name" value="booking">
-<p hidden><label>Не заполняйте это поле: <input name="bot-field"></label></p>
-<p id="bookingStatus" class="booking-status" role="status" aria-live="polite" hidden></p>
-<label for="service">Выберите услугу</label><select id="service" name="service" required><option value="Стрижка и укладка">Стрижка и укладка</option><option value="Маникюр">Маникюр</option><option value="Уход за лицом">Уход за лицом</option></select>
-<label for="client">Ваше имя</label><input id="client" name="client" placeholder="Как к вам обращаться" autocomplete="name" required>
-<label for="phone">Телефон для связи</label><input id="phone" name="phone" type="tel" placeholder="+7 ..." autocomplete="tel" required>
-<label for="when">Пожелание по дате и времени</label><input id="when" name="preferred-time" placeholder="Например, завтра после 15:00">
-<button class="btn" style="margin-top:18px;width:100%" type="submit">Оставить заявку</button>
-<p class="note">После отправки заявка поступит в Netlify Forms. Салон свяжется с вами для подтверждения записи.</p>
-</form>
-<div class="chat" id="assistant">
-<div class="chat-head">🐻 Umka AI — помощник салона</div>
-<div class="chat-log" id="chatLog"><div class="msg">Здравствуйте! Я помощник Umka AI. Могу рассказать об услугах и помочь выбрать, с чего начать.</div></div>
-<div class="chat-compose"><input id="chatInput" placeholder="Напишите ваш вопрос..." aria-label="Ваш вопрос"><button id="sendBtn" type="button">Отправить</button></div>
-</div>
-</div>
-</section>
-</main>
-<footer>Umka AI Beauty · Демонстрационный проект</footer>
 <script>
-const bookingStatus=document.getElementById('bookingStatus');
-if(new URLSearchParams(window.location.search).get('booking')==='success'){
- bookingStatus.textContent='Спасибо! Ваша заявка отправлена. Салон свяжется с вами для подтверждения записи.';
- bookingStatus.hidden=false;
-}
-const log=document.getElementById('chatLog'), input=document.getElementById('chatInput');
-const sendBtn=document.getElementById('sendBtn');
-const history=[];
-function add(text,who){const d=document.createElement('div');d.className='msg'+(who==='me'?' me':'');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
-async function send(){
- const q=input.value.trim(); if(!q||sendBtn.disabled)return;
- add(q,'me');input.value='';sendBtn.disabled=true;sendBtn.textContent='Думаю…';
- history.push({role:'user',content:q});
- try{
-  const res=await fetch('/.netlify/functions/beauty-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-10)})});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(data.error||'Не удалось получить ответ.');
-  const answer=String(data.reply||'').trim();if(!answer)throw new Error('Пустой ответ ИИ.');
-  history.push({role:'assistant',content:answer});add(answer);
- }catch(err){history.pop();add('Извините, сейчас не удалось связаться с помощником. '+err.message);}
- finally{sendBtn.disabled=false;sendBtn.textContent='Отправить';input.focus();}
-}
-document.getElementById('sendBtn').addEventListener('click',send);
-input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-// Не перехватываем отправку формы: браузер отправляет POST в Netlify Forms.
+(()=>{
+ const panel=document.getElementById('chatPanel');
+ const messagesEl=document.getElementById('chatMessages');
+ const input=document.getElementById('chatInput');
+ const sendBtn=document.getElementById('chatSend');
+ const history=[];
+ let busy=false;
+
+ document.getElementById('chatLaunch').addEventListener('click',()=>panel.classList.add('open'));
+ document.getElementById('chatClose').addEventListener('click',()=>panel.classList.remove('open'));
+
+ function add(text,cls){
+   const el=document.createElement('div');
+   el.className='bubble '+cls;
+   el.textContent=text;
+   messagesEl.appendChild(el);
+   messagesEl.scrollTop=messagesEl.scrollHeight;
+ }
+ function addQuick(text){
+   const el=document.createElement('div');
+   el.className='bubble bot';
+   el.textContent=text;
+   messagesEl.appendChild(el);
+   messagesEl.scrollTop=messagesEl.scrollHeight;
+ }
+ function setBusy(value){
+   busy=value;
+   sendBtn.disabled=value;
+   input.disabled=value;
+   sendBtn.textContent=value?'Отправка…':'Отправить';
+ }
+ async function send(message){
+   const q=String(message||'').trim();
+   if(!q||busy)return;
+   add(q,'user');
+   input.value='';
+   history.push({role:'user',content:q});
+   // Keep only the latest 10 messages, matching the function's input limit.
+   while(history.length>10)history.shift();
+   setBusy(true);
+   try{
+     const response=await fetch('/.netlify/functions/beauty-chat',{
+       method:'POST',
+       headers:{'Content-Type':'application/json','Accept':'application/json'},
+       body:JSON.stringify({messages:history})
+     });
+     const data=await response.json().catch(()=>({}));
+     if(!response.ok){
+       let message=data&&typeof data.error==='string'?data.error:'Не удалось получить ответ от помощника.';
+       if(response.status===429){
+         const retry=response.headers.get('Retry-After');
+         const seconds=retry&&Number.isFinite(Number(retry))?Math.max(1,Number(retry)):60;
+         message='Слишком много запросов. Пожалуйста, подождите '+seconds+' сек. и попробуйте снова.';
+       }else if(response.status===503){
+         message='Защита запросов временно недоступна. Попробуйте позже.';
+       }else if(response.status===502){
+         message='Сервис ИИ временно не отвечает. Попробуйте позже.';
+       }else if(response.status===400){
+         message=data&&typeof data.error==='string'?data.error:'Проверьте текст сообщения и попробуйте снова.';
+       }else if(response.status===500){
+         message='Сервис ИИ пока не настроен. Попробуйте позже.';
+       }
+       add(message,'bot');
+       // Do not add a failed exchange's assistant message to conversation history.
+       history.pop();
+       return;
+     }
+     if(!data||typeof data.reply!=='string'||!data.reply.trim()){
+       add('Сервис ИИ вернул пустой ответ. Попробуйте ещё раз.','bot');
+       history.pop();
+       return;
+     }
+     add(data.reply.trim(),'bot');
+     history.push({role:'assistant',content:data.reply.trim()});
+     while(history.length>10)history.shift();
+   }catch(error){
+     add('Не удалось связаться с помощником. Проверьте подключение и попробуйте снова.','bot');
+     history.pop();
+   }finally{
+     setBusy(false);
+     input.focus();
+   }
+ }
+ document.getElementById('chatForm').addEventListener('submit',e=>{
+   e.preventDefault();
+   send(input.value);
+ });
+ messagesEl.addEventListener('click',e=>{
+   const button=e.target.closest('button[data-msg]');
+   if(button)send(button.dataset.msg);
+ });
+})();
 </script>
-</body></html>
+</body>
+</html>
